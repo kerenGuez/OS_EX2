@@ -20,6 +20,8 @@ asmlinkage long sys_set_sec(int sword, int midnight, int clamp)
         	return -EPERM;
     	}
 
+	// Clear clearance mode befroe setting it
+	task->clearance_mode = 0;
 	if (sword >= 1)
         	task->clearance_mode |= 1 << 0; 
 	if (midnight >= 1)
@@ -27,8 +29,6 @@ asmlinkage long sys_set_sec(int sword, int midnight, int clamp)
 	if (clamp >= 1)
         	task->clearance_mode |= 1 << 2;  
 
-	// For Debug purposes
-	printk("Clearance: %d\n", task->clearance_mode);
 	return 0;
 }
 
