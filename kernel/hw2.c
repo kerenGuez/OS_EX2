@@ -30,5 +30,30 @@ asmlinkage long sys_set_sec(int sword, int midnight, int clamp)
 	// For Debug purposes
 	printk("Clearance: %d\n", task->clearance_mode);
 	return 0;
-
 }
+
+asmlinkage long sys_get_sec(char clr)
+{
+    struct task_struct *task = current;
+    int hasClearance;
+
+    switch (clr) {
+    case 's':
+        // bit 0 => Sword
+        hasClearance = (task->clearance_mode & (1 << 0)) ? 1 : 0;
+        break;
+    case 'm':
+        // bit 1 => Midnight
+        hasClearance = (task->clearance_mode & (1 << 1)) ? 1 : 0;
+        break;
+    case 'c':
+        // bit 2 => Clamp
+        hasClearance = (task->clearance_mode & (1 << 2)) ? 1 : 0;
+        break;
+    default:
+        return -EINVAL;  // Invalid clearance
+    }
+
+    return hasClearance;
+}
+
